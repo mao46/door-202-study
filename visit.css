@@ -1,0 +1,2565 @@
+/*
+  1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+  2. Remove default margins and padding
+  3. Reset all borders.
+*/
+
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  box-sizing: border-box; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 2 */
+  border: 0 solid; /* 3 */
+}
+
+/*
+  1. Use a consistent sensible line-height in all browsers.
+  2. Prevent adjustments of font size after orientation changes in iOS.
+  3. Use a more readable tab size.
+  4. Use the user's configured `sans` font-family by default.
+  5. Use the user's configured `sans` font-feature-settings by default.
+  6. Use the user's configured `sans` font-variation-settings by default.
+  7. Disable tap highlights on iOS.
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  tab-size: 4; /* 3 */
+  font-family: --theme(
+    --default-font-family,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    'Noto Sans',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji'
+  ); /* 4 */
+  font-feature-settings: --theme(--default-font-feature-settings, normal); /* 5 */
+  font-variation-settings: --theme(--default-font-variation-settings, normal); /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+  1. Add the correct height in Firefox.
+  2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+  3. Reset the default border style to a 1px solid border.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+  Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+
+/*
+  Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+  Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+
+/*
+  Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+  1. Use the user's configured `mono` font-family by default.
+  2. Use the user's configured `mono` font-feature-settings by default.
+  3. Use the user's configured `mono` font-variation-settings by default.
+  4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: --theme(
+    --default-mono-font-family,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace
+  ); /* 1 */
+  font-feature-settings: --theme(--default-mono-font-feature-settings, normal); /* 2 */
+  font-variation-settings: --theme(--default-mono-font-variation-settings, normal); /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+  Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+  Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+  1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+  2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+  3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+  Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring:where(:not(iframe)) {
+  outline: auto;
+}
+
+/*
+  Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+  Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+  Make lists unstyled by default.
+*/
+
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+/*
+  1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+  2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+      This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+  Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  1. Inherit font styles in all browsers.
+  2. Remove border radius in all browsers.
+  3. Remove background color in all browsers.
+  4. Ensure consistent opacity for disabled states in all browsers.
+*/
+
+button,
+input,
+select,
+optgroup,
+textarea,
+::file-selector-button {
+  font: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  border-radius: 0; /* 2 */
+  background-color: transparent; /* 3 */
+  opacity: 1; /* 4 */
+}
+
+/*
+  Restore default font weight.
+*/
+
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+
+/*
+  Restore indentation.
+*/
+
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+
+/*
+  Restore space after button.
+*/
+
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+
+/*
+  Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+*/
+
+::placeholder {
+  opacity: 1;
+}
+
+/*
+  Set the default placeholder color to a semi-transparent version of the current text color in browsers that do not
+  crash when using `color-mix(…)` with `currentcolor`. (https://github.com/tailwindlabs/tailwindcss/issues/17194)
+*/
+
+@supports (not (-webkit-appearance: -apple-pay-button)) /* Not Safari */ or
+  (contain-intrinsic-size: 1px) /* Safari 17+ */ {
+  ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+}
+
+/*
+  Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+  Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+  1. Ensure date/time inputs have the same height when empty in iOS Safari.
+  2. Ensure text alignment can be changed on date/time inputs in iOS Safari.
+*/
+
+::-webkit-date-and-time-value {
+  min-height: 1lh; /* 1 */
+  text-align: inherit; /* 2 */
+}
+
+/*
+  Prevent height from changing on date/time inputs in macOS Safari when the input is set to `display: block`.
+*/
+
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+
+/*
+  Remove excess padding from pseudo-elements in date/time inputs to ensure consistent height across browsers.
+*/
+
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+::-webkit-datetime-edit,
+::-webkit-datetime-edit-year-field,
+::-webkit-datetime-edit-month-field,
+::-webkit-datetime-edit-day-field,
+::-webkit-datetime-edit-hour-field,
+::-webkit-datetime-edit-minute-field,
+::-webkit-datetime-edit-second-field,
+::-webkit-datetime-edit-millisecond-field,
+::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+
+/*
+  Center dropdown marker shown on inputs with paired `<datalist>`s in Chrome. (https://github.com/tailwindlabs/tailwindcss/issues/18499)
+*/
+
+::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+
+/*
+  Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+  Correct the inability to style the border radius in iOS Safari.
+*/
+
+button,
+input:where([type='button'], [type='reset'], [type='submit']),
+::file-selector-button {
+  appearance: button;
+}
+
+/*
+  Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+  Make elements with the HTML hidden attribute stay hidden by default.
+*/
+
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+
+.flex{display:flex}.gap-2{gap:.5rem}
+
+:root {
+  --line: #d6d6d6;
+  --muted: #8c8c8c;
+}
+body {
+  font:
+    14px/1.5 "Inter Variable",
+    "Noto Sans TC Variable",
+    sans-serif;
+  color: #111;
+  background: #eeeeee;
+  -webkit-font-smoothing: antialiased;
+}
+main.tour {
+  position: fixed;
+  inset: 0;
+}
+canvas {
+  touch-action: none;
+}
+button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: background 0.16s;
+}
+button:hover {
+  background: #efefef;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 2px;
+}
+button[aria-pressed="true"],
+.primary {
+  background: #111;
+  color: #fff;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+.panel {
+  position: absolute;
+  background: #fffffff7;
+  border: 1px solid #ffffffa8;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 16px #251f1718,
+    0 0 0 1px #1816100e;
+}
+.action,
+.tools {
+  top: max(22px, env(safe-area-inset-top));
+  height: 46px;
+}
+.action {
+  right: 24px;
+  padding: 0 18px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+}
+.tools {
+  display: flex;
+  padding: 4px;
+  left: 24px;
+}
+.icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.icon svg {
+  width: 19px;
+  height: 19px;
+}
+nav,
+.inspection,
+.hint {
+  bottom: max(23px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px;
+  align-items: center;
+}
+nav svg {
+  margin: 0 13px 0 10px;
+  color: #555;
+}
+nav button,
+.filters button {
+  width: 50px;
+  height: 39px;
+  border-radius: 11px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.split {
+  margin-left: 16px;
+  position: relative;
+}
+.split:before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  height: 20px;
+  border-left: 1px solid var(--line);
+}
+.hint {
+  bottom: 91px;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.passive,
+.reticle {
+  pointer-events: none;
+}
+.reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 1px #0007;
+}
+kbd {
+  font: 600 12px "Inter Variable";
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+aside {
+  width: min(404px, 95vw);
+  right: 20px;
+  top: 20px;
+  max-height: calc(100% - 40px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: enter 0.23s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 710;
+  line-height: 1.42;
+  letter-spacing: 0.005em;
+}
+header button {
+  margin-right: -8px;
+}
+.controls {
+  padding: 16px 22px 0;
+}
+.search,
+.select {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-radius: 10px;
+}
+.search {
+  margin: 14px 0 12px;
+  background: #f0f0ef;
+  height: 44px;
+}
+.search svg {
+  position: absolute;
+  left: 13px;
+  color: #646464;
+}
+input {
+  padding: 11px 12px 11px 40px;
+  width: 100%;
+  border-radius: 10px;
+}
+input::placeholder {
+  color: #777;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+.filters button {
+  flex: 1;
+  height: 33px;
+  border-radius: 9px;
+  border: 1px solid #e1e1e1;
+}
+.filters button[aria-pressed="true"] {
+  border-color: #111;
+}
+.select {
+  flex: 1;
+  min-width: 0;
+}
+select {
+  appearance: none;
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 8px 26px 8px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #111;
+}
+.select svg {
+  position: absolute;
+  right: 9px;
+  width: 15px;
+  pointer-events: none;
+}
+.count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.count b,
+.count button {
+  color: #111;
+}
+.results,
+.cardBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.results {
+  padding: 0 18px 10px;
+}
+.row {
+  text-align: left;
+  gap: 14px;
+  border-bottom: 1px solid #dedede;
+  width: 100%;
+  padding: 14px 4px;
+  justify-content: flex-start;
+}
+.thumb {
+  background: #e9e8e4;
+  width: 77px;
+  height: 79px;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.thumb img,
+.pictures img {
+  object-fit: cover;
+}
+.meta {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+}
+small {
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.065em;
+  color: #8c8c8c;
+}
+strong {
+  font-weight: 650;
+  font-size: 14px;
+}
+.row > svg {
+  width: 16px;
+  color: #777;
+}
+.swatches {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.swatches span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.swatches i {
+  width: 13px;
+  height: 13px;
+  box-shadow: inset 0 0 0 1px #0001;
+  border-radius: 50%;
+}
+.empty {
+  padding: 32px 10px;
+  line-height: 1.8;
+}
+.card header {
+  padding: 15px 22px 7px;
+}
+.cardBody {
+  padding: 0 22px 5px;
+}
+.en {
+  font-size: 13px;
+  color: #666;
+  margin-top: 5px;
+}
+.pictures {
+  margin: 18px 0 0;
+}
+.pictures > button {
+  position: relative;
+  width: 100%;
+  height: clamp(138px, 24vh, 240px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pictures svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  border-radius: 8px;
+  padding: 7px;
+  width: 31px;
+  height: 31px;
+  background: #fffffff2;
+}
+.pictures div {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.pictures div button {
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 7px;
+}
+.description {
+  line-height: 1.85;
+  font-size: 14px;
+  margin: 18px 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 11px 8px;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 10px;
+  font-size: 13px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  font-weight: 500;
+}
+dd .swatches {
+  column-gap: 10px;
+}
+footer {
+  padding: 14px 22px 21px;
+}
+.primary {
+  height: 46px;
+  width: 100%;
+  border-radius: 11px;
+}
+.primary:hover {
+  background: #333;
+}
+.loading,
+.lightbox {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: #eeeae2;
+  font-weight: 600;
+}
+.lightbox,
+.lightbox:hover {
+  background: #111e;
+  z-index: 2;
+}
+.lightbox img {
+  object-fit: contain;
+  padding: 28px;
+}
+.lightbox svg {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: white;
+  width: 34px;
+  height: 34px;
+}
+.inspection {
+  display: flex;
+  gap: 20px;
+  padding-right: 18px;
+  white-space: nowrap;
+}
+.inspection button {
+  background: #111;
+  color: white;
+  border-radius: 11px;
+  padding: 10px 15px;
+}
+.inspection span {
+  font-size: 12px;
+  color: #777;
+}
+.guide {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: min(342px, 92vw);
+  padding: 16px 21px 20px;
+}
+.guide h2 {
+  font-size: 17px;
+}
+.guide p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.guide .primary {
+  margin-top: 12px;
+}
+.pad,
+.guide .touchHelp {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .guide {
+    bottom: 100px;
+  }
+}
+@media (pointer: coarse) {
+  .pad {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 23px;
+    bottom: 104px;
+    width: 111px;
+    height: 111px;
+    border-radius: 100%;
+    background: #ffffff50;
+    border: 1px solid #fff9;
+    touch-action: none;
+  }
+  .pad i {
+    background: #ffffffe8;
+    width: 46px;
+    height: 46px;
+    transform: translate(var(--x, 0px), var(--z, 0px));
+    border-radius: 50%;
+  }
+  .guide .touchHelp {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .tools {
+    left: 13px;
+  }
+  .action {
+    right: 13px;
+  }
+  .action,
+  .tools {
+    top: max(13px, env(safe-area-inset-top));
+  }
+  nav {
+    width: min(94vw, 397px);
+  }
+  nav svg,
+  .inspection span {
+    display: none;
+  }
+  nav button {
+    flex: 1;
+    width: auto;
+    font-size: 12px;
+  }
+  .guide {
+    bottom: 96px;
+    left: 4vw;
+  }
+  aside {
+    width: calc(100% - 20px);
+    inset: 10px 10px auto;
+    max-height: calc(100% - 20px);
+  }
+  .card {
+    top: auto;
+    bottom: 10px;
+    max-height: 54%;
+  }
+  .inspection {
+    max-width: 96%;
+    font-size: 12px;
+    gap: 10px;
+  }
+  .inspection b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inspection button {
+    flex-shrink: 0;
+  }
+  .hint {
+    bottom: 84px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.visitEntry {
+  display: flex;
+  top: max(22px, env(safe-area-inset-top));
+  right: 155px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  font-weight: 600;
+  padding: 0 16px;
+  letter-spacing: 0.025em;
+}
+.visitEntry:hover {
+  background: #eee;
+}
+.visitEntry:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .visitEntry {
+    top: max(13px, env(safe-area-inset-top));
+    right: 143px;
+    width: 46px;
+    padding: 0;
+  }
+  .visitEntry span {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .action {
+    font-size: 0;
+    gap: 0;
+    padding: 0 14px;
+  }
+  .visitEntry {
+    right: 66px;
+  }
+}
+
+/* The plate shares the centered 3:2 projection used by the camera. */
+.stillWindow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 190ms ease-out;
+}
+.stillWindow[data-on="true"] {
+  opacity: 1;
+  transition: opacity 450ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.stillSensor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, 150dvh);
+  height: max(100dvh, 66.666667vw);
+}
+.spot,
+.spot:hover {
+  background: none;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.spot i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  box-shadow:
+    0 1px 6px #0007,
+    0 0 0 6px #1113;
+  border-radius: 50%;
+  background: #2b251cb0;
+  transition: transform 0.16s;
+}
+.spot:hover i,
+.spot:focus-visible i {
+  transform: scale(1.4);
+  background: white;
+}
+.photoTrigger,
+.photoList {
+  left: max(24px, env(safe-area-inset-left));
+  bottom: max(23px, env(safe-area-inset-bottom));
+}
+.photoTrigger {
+  height: 50px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+.photoTrigger svg:last-child {
+  width: 15px;
+  margin-left: 4px;
+}
+.photoTrigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.photoList {
+  width: min(328px, 93vw);
+  bottom: 85px;
+  max-height: calc(100dvh - 169px);
+  overflow: auto;
+  padding: 0 10px 10px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  background: #fdfcf9fa;
+}
+.photoList header {
+  position: sticky;
+  top: 0;
+  background: #fdfcf9;
+  padding: 12px 8px 10px;
+  font-size: 15px;
+  font-weight: 650;
+  border-bottom: 1px solid #2424242b;
+  margin-bottom: 5px;
+}
+.photoList header button,
+.photoCaption button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.photoList > button {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 15px;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.photoList img {
+  border-radius: 4px;
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+}
+.photoList > button svg {
+  margin-left: auto;
+}
+.photoList > button small {
+  display: block;
+  letter-spacing: 0.13em;
+  font-size: 10px;
+  font-weight: 500;
+  color: #6f6c66;
+}
+.photoList header small {
+  letter-spacing: 0.12em;
+  color: #76726d;
+  font-size: 11px;
+}
+.photoCompare {
+  bottom: max(23px, env(safe-area-inset-bottom));
+  min-width: 234px;
+  right: 24px;
+  padding: 6px 7px;
+  max-width: 94vw;
+}
+.photoCaption,
+.comparisonTabs,
+.plateTabs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.photoCaption {
+  padding: 0 0 5px 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.photoCaption span {
+  flex: 1;
+  white-space: nowrap;
+}
+.photoCaption small {
+  white-space: nowrap;
+  font-size: 10px;
+  color: #726956;
+  letter-spacing: 0.04em;
+}
+.photoCaption button svg {
+  width: 16px;
+}
+.comparisonTabs button,
+.plateTabs button {
+  flex: 1;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+.plateTabs {
+  border-block: 1px solid #e8e3dd;
+  padding: 4px 0;
+  margin-bottom: 4px;
+}
+.plateTabs button {
+  height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.plateTabs button[aria-pressed="true"] {
+  color: #1b1b1b;
+  background: #e4e1da;
+}
+.photoHint {
+  white-space: nowrap;
+}
+.photoHint svg {
+  height: 16px;
+}
+.pictures div {
+  flex-wrap: wrap;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .photoTrigger {
+    top: max(73px, calc(env(safe-area-inset-top) + 60px));
+    bottom: auto;
+    left: 13px;
+    height: 39px;
+    padding: 0 12px;
+    border-radius: 13px;
+    font-size: 12px;
+  }
+  .photoList {
+    left: 13px;
+    bottom: auto;
+    top: max(121px, calc(env(safe-area-inset-top) + 108px));
+    max-height: calc(100dvh - 216px);
+  }
+  .photoTrigger svg:last-child {
+    display: none;
+  }
+  .photoCompare {
+    top: max(73px, calc(env(safe-area-inset-top) + 60px));
+    right: 13px;
+    bottom: auto;
+    min-width: 215px;
+    width: max-content;
+  }
+  .photoHint {
+    top: 126px;
+    bottom: auto;
+  }
+}
+@media (max-height: 540px) {
+  .photoCompare {
+    top: auto;
+    bottom: 84px;
+    left: auto;
+    right: 14px;
+    transform: none;
+  }
+  .photoList {
+    max-height: calc(100dvh - 140px);
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1010px) and (pointer: fine) {
+  .photoCompare {
+    bottom: 88px;
+  }
+}
+@media (max-width: 380px) {
+  .photoCompare {
+    min-width: 195px;
+    right: 9px;
+  }
+  .photoCaption {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .photoTrigger {
+    font-size: 11px;
+    padding: 0 8px;
+    left: 10px;
+  }
+}
+@media (max-width: 349px) {
+  .photoTrigger {
+    font-size: 0;
+    gap: 0;
+    width: 40px;
+  }
+}
+@media (max-width: 800px) and (min-height: 541px) {
+  .photoCompare:has(.plateTabs) {
+    top: auto;
+    bottom: 91px;
+  }
+}
+
+@media (min-width: 801px) and (pointer: fine) {
+  .photoHint.lifted {
+    bottom: 151px;
+  }
+}
+@media (pointer: coarse) {
+  .photoHint kbd {
+    display: none;
+  }
+}
+
+/* Opening spread */
+.frontispiece {
+  --margin: clamp(30px, 5vw, 102px);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #111;
+  color: white;
+  isolation: isolate;
+}
+.frontispiece > img {
+  object-fit: cover;
+  object-position: 58% 49%;
+  z-index: -2;
+  animation: opening 1.25s ease-out;
+}
+@keyframes opening {
+  from {
+    opacity: 0.35;
+    scale: 1.027;
+  }
+}
+.frontispiece:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #0005, transparent 25%, transparent 42%, #0008),
+    linear-gradient(60deg, #0007, transparent 64%);
+}
+.coverMast,
+.coverCopy,
+.coverFloors {
+  position: absolute;
+}
+.coverMast {
+  top: 5.6%;
+  left: var(--margin);
+  right: var(--margin);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+.coverMast i {
+  height: 1px;
+  flex: 1;
+  background: #ffffff73;
+}
+.coverCopy {
+  left: var(--margin);
+  bottom: 10.6%;
+}
+.coverCopy p {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  letter-spacing: 0.14em;
+}
+.coverCopy p b {
+  padding: 4px 10px;
+  letter-spacing: 0.05em;
+  background: #111;
+  font-size: 12px;
+  font-weight: 550;
+}
+.coverCopy h1 {
+  margin: 3.1vh 0 5.5vh;
+  font-weight: 450;
+  font-size: clamp(44px, min(5.4vw, 8.3vh), 94px);
+  line-height: 1.29;
+  letter-spacing: -0.043em;
+}
+.coverCopy div,
+.coverCopy a {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.coverCopy button,
+.coverCopy a {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.coverCopy button {
+  height: 56px;
+  background: white;
+  color: #111;
+  padding: 0 24px;
+  gap: 44px;
+}
+.coverCopy a {
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid #fff;
+}
+.coverCopy svg {
+  transition: transform 0.32s;
+}
+.coverCopy :is(button, a):hover svg {
+  transform: translateX(5px);
+}
+.coverFloors {
+  right: var(--margin);
+  bottom: 10.6%;
+  width: 210px;
+}
+.coverFloors button,
+.coverFloors button:hover,
+.coverFloors button[aria-pressed="true"] {
+  width: 100%;
+  height: 52px;
+  justify-content: flex-start;
+  gap: 27px;
+  background: none;
+  color: #fffb;
+  letter-spacing: 0.065em;
+  font-size: 13px;
+  font-weight: 450;
+  border-top: 1px solid #fff6;
+}
+.coverFloors span {
+  font-size: 12px;
+  font-weight: 550;
+}
+.coverFloors button:is(:hover, [aria-pressed="true"]) {
+  color: white;
+  border-color: white;
+}
+.coverFloors button[aria-pressed="true"]:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  margin-left: auto;
+}
+/* Uncoated controls */
+.tour .panel {
+  background: white;
+  color: #111;
+  border: 1px solid #1112;
+  box-shadow: 0 2px 7px #1111;
+  border-radius: 2px;
+}
+.tour
+  :is(
+    .panel button,
+    .search,
+    .select,
+    select,
+    .thumb,
+    .pictures svg,
+    .photoList img,
+    input
+  ) {
+  border-radius: 1px;
+}
+.tour .panel button:focus-visible {
+  outline-offset: -3px;
+}
+.tour .search {
+  background: #f5f5f5;
+}
+.tour .photoList header {
+  background: white;
+}
+.tour .photoList [aria-current] {
+  background: #efefef;
+}
+.tour .tools {
+  z-index: 2;
+}
+.tour .sound,
+.planToggle {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  height: 46px;
+  background: white;
+  border-radius: 2px;
+  border: 1px solid #1112;
+  z-index: 2;
+}
+.tour .sound {
+  left: 108px;
+  width: 42px;
+}
+.tour .sound[aria-pressed="true"] {
+  background: #111;
+  color: white;
+}
+.planToggle {
+  left: 154px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+.tour:has(.tools > :nth-child(3)) .sound {
+  left: 144px;
+}
+.tour:has(.tools > :nth-child(3)) .planToggle {
+  left: 190px;
+}
+.tour:has(.drawer, .card, .inspection, .loading) .sound {
+  display: none;
+}
+.tour .card {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(420px, 96vw);
+  max-height: none;
+  border: 0;
+  animation: enter 0.35s ease-out;
+}
+.tour .card header {
+  padding: 21px 28px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.card header small {
+  background: #111;
+  color: white;
+  font-weight: 500;
+  padding: 6px 10px;
+}
+.tour .cardBody {
+  padding-inline: 28px;
+  flex: 1;
+}
+.tour .card h2 {
+  font-size: 25px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.tour .card .en {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+.tour .pictures > button {
+  aspect-ratio: 1.5;
+  height: auto;
+}
+.tour .pictures div button {
+  font-size: 12px;
+  padding: 6px 11px;
+}
+.tour .description {
+  margin-block: 23px;
+  line-height: 1.95;
+}
+.tour .card footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--line);
+}
+.tour .card dl {
+  gap: 0 12px;
+}
+.tour .card :is(dt, dd) {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tour .loading {
+  background: #f7f7f7;
+}
+.tour .photoHint {
+  font-size: 12px;
+}
+.tour .photoCompare {
+  min-width: 0;
+  width: 206px;
+  padding: 7px 8px;
+}
+.tour .photoCaption {
+  padding: 0 0 5px 6px;
+}
+.tour .photoCaption span {
+  display: none;
+}
+.tour .photoCaption small {
+  flex: 1;
+  color: #8c8c8c;
+  letter-spacing: 0.12em;
+}
+.tour .plateTabs button[aria-pressed="true"] {
+  color: white;
+  background: #111;
+}
+.tour:has(.journey) .quick,
+.tour:has(.journey) .pad {
+  display: none;
+}
+.journey {
+  position: absolute;
+  bottom: max(23px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  height: 54px;
+}
+.journey button {
+  width: 54px;
+  height: 100%;
+}
+.journey .viewObjects {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+  font-size: 13px;
+  min-width: 220px;
+  padding: 0 18px;
+  border-inline: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.journey b {
+  font-weight: 600;
+}
+.journey small {
+  color: #8c8c8c;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+/* Contact print and the two adjacent spaces */
+
+.filmPlate,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+.stillWindow .filmPlate img {
+  filter: brightness(1.018) blur(0.62px);
+  transition: filter 220ms ease-out;
+}
+.stillWindow[data-on="true"] .filmPlate img {
+  filter: none;
+  transition: filter 450ms ease-out;
+}
+.grain {
+  background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjIiIGhlaWdodD0iMTYyIj48ZmlsdGVyIGlkPSJwYXBlciI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii44NyIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjcGFwZXIpIi8+PC9zdmc+Cg==);
+  opacity: 0.047;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.waypoint,
+.waypoint:hover {
+  pointer-events: auto;
+  position: absolute;
+  top: 54%;
+  padding: 8px;
+  display: flex;
+  gap: 9px;
+  background: none;
+  color: white;
+  text-shadow: 0 1px 5px #000;
+  letter-spacing: 0.045em;
+  font-size: 12px;
+  font-weight: 500;
+}
+.waypoint i {
+  display: grid;
+  place-items: center;
+  border: 1px solid #fffe;
+  background: #1114;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+  transition: 0.2s;
+}
+.waypoint i:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+.waypoint svg {
+  display: none;
+}
+.waypoint:hover i {
+  color: #111;
+  background: white;
+  transform: scale(1.1);
+}
+.waypoint:hover svg {
+  display: block;
+}
+.waypoint:hover i:before {
+  display: none;
+}
+.waypoint span {
+  border-bottom: 1px solid #fff9;
+  line-height: 2;
+}
+.forward {
+  right: 3%;
+  flex-direction: row-reverse;
+}
+.reverse {
+  left: 3%;
+}
+.reverse i {
+  rotate: 180deg;
+}
+.tour .spot i,
+.liveTag i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background: #1115;
+  box-shadow: 0 0 0 1px #1114;
+  flex-shrink: 0;
+}
+.tour .spot:hover i,
+.tour .spot:focus-visible i {
+  background: white;
+  transform: scale(1.15);
+}
+.spot b,
+.liveTag b {
+  position: absolute;
+  left: calc(50% + 14px);
+  font:
+    500 10px/18px "Inter Variable",
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: white;
+  background: #111d;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.spot[data-side="left"] b {
+  left: auto;
+  right: calc(50% + 14px);
+}
+.spot span,
+.liveTag span {
+  position: absolute;
+  bottom: 37px;
+  left: 8px;
+  display: none;
+  min-width: 168px;
+  width: max-content;
+  max-width: 235px;
+  padding: 12px 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: 0.02em;
+  background: white;
+  color: #111;
+  box-shadow: 0 4px 26px #1111;
+  pointer-events: none;
+}
+.spot[data-side="left"] span {
+  left: auto;
+  right: 8px;
+}
+.spot[data-top="true"] span {
+  bottom: auto;
+  top: 37px;
+}
+.spot small,
+.liveTag small {
+  display: block;
+  margin-top: 4px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.spot:is(:hover, :focus-visible) span,
+.liveTag span {
+  display: block;
+}
+.spot:is(:hover, :focus-visible) {
+  z-index: 3;
+}
+.liveTag {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  left: clamp(18px, var(--hitX), calc(100vw - 245px));
+  top: clamp(116px, var(--hitY), calc(100dvh - 64px));
+  transform: translate(-50%, -50%);
+}
+.liveTag span {
+  bottom: 22px;
+  left: -6px;
+}
+/* Measured floor section */
+.plan {
+  position: absolute;
+  z-index: 5;
+  left: 24px;
+  top: 78px;
+  width: min(395px, 94vw);
+  padding: 0 19px 15px;
+  max-height: calc(100dvh - 105px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.plan header {
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+}
+.plan header button {
+  width: 38px;
+  height: 38px;
+}
+.planLevels {
+  display: flex;
+  gap: 2px;
+  margin-block: 10px;
+}
+.planLevels button {
+  flex: 1;
+  height: 33px;
+  font-size: 13px;
+}
+.drawing {
+  position: relative;
+}
+.drawing svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 0;
+  display: block;
+}
+.drawing button {
+  position: absolute;
+  translate: -50% -50%;
+  height: 21px;
+  width: 21px;
+  border: 1px solid #111;
+  border-radius: 50% !important;
+  color: #111;
+  background: white;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.drawing button[aria-current],
+.drawing button:is(:hover, :focus-visible) {
+  background: #111;
+  color: white;
+  z-index: 1;
+  outline: 2px solid white;
+}
+.plan footer {
+  padding: 8px 0 13px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+}
+.planIndex {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-block: 1px solid var(--line);
+  padding-block: 7px;
+}
+.planIndex button {
+  font-size: 11px;
+  font-weight: 500;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 7px 2px;
+}
+.planIndex small {
+  font-size: 10px;
+}
+@media (max-width: 1000px) {
+  .tour:has(.journey) .photoCompare {
+    bottom: 91px;
+  }
+  .journey .viewObjects {
+    gap: 9px;
+    min-width: 0;
+    padding: 0 12px;
+  }
+  .journey button {
+    width: 46px;
+  }
+  .waypoint span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .frontispiece {
+    --margin: 6.4vw;
+  }
+  .coverMast {
+    font-size: 10px;
+    gap: 15px;
+    top: max(26px, env(safe-area-inset-top));
+  }
+  .coverCopy {
+    bottom: 22%;
+  }
+  .coverCopy h1 {
+    font-size: clamp(34px, min(10.4vw, 7.2vh), 54px);
+    margin: 2.8vh 0 4.6vh;
+  }
+  .coverCopy p {
+    font-size: 12px;
+  }
+  .coverCopy div {
+    gap: 20px;
+  }
+  .coverCopy button,
+  .coverCopy a {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .coverCopy button {
+    height: 46px;
+    padding: 0 15px;
+  }
+  .coverFloors {
+    display: flex;
+    gap: 12px;
+    left: var(--margin);
+    width: auto;
+    bottom: 5.5%;
+  }
+  .coverFloors button,
+  .coverFloors button:hover,
+  .coverFloors button[aria-pressed="true"] {
+    display: block;
+    text-align: left;
+    font-size: 11px;
+    position: relative;
+    padding-top: 10px;
+  }
+  .coverFloors button[aria-pressed="true"]:after {
+    position: absolute;
+    right: 2px;
+    top: 17px;
+  }
+  .coverFloors span {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+  .tour .sound,
+  .planToggle {
+    top: max(13px, env(safe-area-inset-top));
+    height: 42px;
+    padding: 0;
+    width: 38px;
+  }
+  .tour .tools {
+    padding: 2px;
+    left: 12px;
+    top: max(13px, env(safe-area-inset-top));
+    height: 42px;
+  }
+  .tour .action,
+  .tour .visitEntry {
+    top: max(13px, env(safe-area-inset-top));
+    height: 42px;
+    right: 12px;
+  }
+  .tour .action {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .tour .visitEntry {
+    width: 41px;
+    right: 115px;
+    padding: 0;
+  }
+  .tour .visitEntry span,
+  .planToggle span {
+    display: none;
+  }
+  .tour .sound {
+    left: 94px;
+  }
+  .tour .planToggle {
+    left: 136px;
+  }
+  .tour:has(.tools > :nth-child(3)) .sound {
+    left: 130px;
+  }
+  .tour:has(.tools > :nth-child(3)) .planToggle {
+    left: 172px;
+  }
+  .plan {
+    left: 3vw;
+    top: 65px;
+    max-height: calc(100dvh - 80px);
+  }
+  .tour .photoTrigger,
+  .tour:has(.journey) .photoCompare {
+    top: 65px;
+    bottom: auto;
+  }
+  .tour .photoTrigger {
+    height: 36px;
+    left: 12px;
+  }
+  .tour .photoCompare {
+    right: 12px;
+    width: 188px;
+    padding: 4px 6px;
+  }
+  .tour .photoCaption {
+    display: contents;
+  }
+  .tour .photoCaption small {
+    display: none;
+  }
+  .tour .photoCaption button {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+  }
+  .tour .comparisonTabs {
+    margin-right: 30px;
+    gap: 2px;
+  }
+  .tour .comparisonTabs button {
+    padding: 0 5px;
+    font-size: 11px;
+    height: 27px;
+  }
+  .tour .plateTabs {
+    border: none;
+    margin: 0 28px 4px 0;
+    padding: 0;
+  }
+  .tour .photoList {
+    left: 12px;
+    top: 111px;
+    max-height: calc(100dvh - 135px);
+  }
+  .journey {
+    width: calc(100vw - 24px);
+    max-width: 392px;
+    justify-content: space-between;
+    height: 49px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .journey .viewObjects {
+    font-size: 12px;
+    border: none;
+    padding: 0;
+  }
+  .journey small {
+    font-size: 10px;
+  }
+  .waypoint,
+  .waypoint:hover {
+    top: 64%;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 30vw;
+  }
+  .waypoint span {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .reverse {
+    left: 2px;
+  }
+  .forward {
+    right: 2px;
+  }
+  .tour .card {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    max-height: 68dvh;
+    width: 100%;
+  }
+  .tour .card .pictures > button {
+    height: auto;
+    max-height: 31dvh;
+  }
+  .tour .card header,
+  .tour .card footer {
+    padding: 10px 20px;
+  }
+  .tour .card header {
+    margin-bottom: 14px;
+  }
+  .tour .cardBody {
+    padding-inline: 20px;
+  }
+  .tour .card h2 {
+    font-size: 20px;
+  }
+  .tour .photoHint {
+    max-width: 95vw;
+    font-size: 12px;
+  }
+  .spot b {
+    font-size: 9px;
+  }
+}
+@media (max-width: 375px) {
+  .tour .action {
+    width: 42px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  .tour .visitEntry {
+    right: 59px;
+  }
+  .coverFloors button {
+    letter-spacing: 0;
+  }
+  .coverCopy div {
+    gap: 13px;
+  }
+  .coverCopy a,
+  .coverCopy button {
+    font-size: 12px;
+  }
+  .coverCopy button {
+    padding: 0 9px;
+  }
+  .journey .viewObjects {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .journey button {
+    width: 36px;
+  }
+  .photoTrigger svg {
+    display: none;
+  }
+  .tour .photoTrigger {
+    width: 88px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 520px) {
+  .coverFloors {
+    display: none;
+  }
+  .coverCopy {
+    bottom: 8%;
+  }
+  .coverCopy h1 {
+    font-size: 34px;
+  }
+  .tour .photoHint {
+    top: auto;
+    bottom: 86px;
+  }
+  .tour .photoCompare {
+    top: 65px;
+    bottom: auto;
+  }
+}
+.journey .viewObjects {
+  width: auto;
+  max-width: calc(100% - 88px);
+  font-weight: 500;
+  position: relative;
+  border: none;
+}
+.journey .viewObjects:before,
+.journey .viewObjects:after {
+  content: "";
+  position: absolute;
+  inset: 16px auto 16px 0;
+  width: 1px;
+  background: var(--line);
+}
+.journey .viewObjects:after {
+  left: auto;
+  right: 0;
+}
+.viewObjects span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viewObjects svg {
+  width: 14px;
+}
+.viewObjects[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.objects {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  padding: 6px 18px;
+  background: white;
+  border: 1px solid #1112;
+}
+.objects button {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 42px;
+  font-size: 12px;
+  gap: 16px;
+  font-weight: 500;
+}
+.objects button + button {
+  border-top: 1px solid var(--line);
+}
+.objects small {
+  color: #666;
+}
+@media (max-width: 800px) {
+  .journey .viewObjects {
+    padding-inline: 8px;
+  }
+  .viewObjects b {
+    white-space: nowrap;
+  }
+  .viewObjects svg {
+    width: 12px;
+  }
+}
+
+/* On a touch screen the photograph doubles as a clean viewing surface. */
+.showNavigation {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
+  color: white;
+  text-shadow: 0 1px 4px #111;
+  background: linear-gradient(90deg, transparent, #1114, transparent);
+}
+.tour:has(.showNavigation)
+  :is(.tools, .sound, .planToggle, .visitEntry, .action, .pad, .quick) {
+  display: none;
+}
+.routeProgress {
+  display: none;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .tour {
+    --top-edge: max(12px, env(safe-area-inset-top));
+    --left-edge: max(12px, env(safe-area-inset-left));
+    --right-edge: max(12px, env(safe-area-inset-right));
+    --gutter: max(12px, env(safe-area-inset-bottom));
+    --cluster: 88px;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .tour:has(.tools > :nth-child(3)) {
+    --cluster: 132px;
+  }
+  .tour .tools,
+  .tour .action,
+  .tour .visitEntry,
+  .tour .sound,
+  .tour .planToggle {
+    height: 44px;
+    top: var(--top-edge);
+    font-size: 12px;
+    border: 0;
+    box-shadow: none;
+  }
+  .tour .tools,
+  .tour .visitEntry {
+    border-radius: 2px 0 0 2px;
+  }
+  .tour .planToggle,
+  .tour .action {
+    border-radius: 0 2px 2px 0;
+  }
+  .tour .tools {
+    left: var(--left-edge);
+    gap: 0;
+    padding: 0;
+  }
+  .tour .tools .icon,
+  .tour .visitEntry,
+  .tour .sound,
+  .tour .planToggle {
+    width: 44px;
+    height: 44px;
+  }
+  .tour .sound,
+  .tour:has(.tools > :nth-child(3)) .sound {
+    left: calc(var(--left-edge) + var(--cluster));
+    border-radius: 0;
+  }
+  .tour .planToggle,
+  .tour:has(.tools > :nth-child(3)) .planToggle {
+    left: calc(var(--left-edge) + var(--cluster) + 44px);
+  }
+  .tour .action {
+    right: var(--right-edge);
+    width: 98px;
+    gap: 6px;
+    padding: 0;
+  }
+  .tour .visitEntry {
+    right: calc(var(--right-edge) + 98px);
+  }
+  .tour .photoCompare,
+  .tour:has(.journey) .photoCompare,
+  .tour .photoTrigger {
+    top: calc(var(--top-edge) + 52px);
+    bottom: auto;
+    border: none;
+    box-shadow: none;
+  }
+  .tour .photoTrigger {
+    height: 44px;
+    left: var(--left-edge);
+  }
+  .tour .photoCompare {
+    right: var(--right-edge);
+    width: 202px;
+    padding: 3px;
+  }
+  .tour .photoCaption button {
+    top: 0;
+    right: 0;
+    height: 44px;
+    width: 41px;
+  }
+  .tour .comparisonTabs {
+    margin-right: 38px;
+  }
+  .tour .comparisonTabs button {
+    height: 38px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .tour .plateTabs {
+    margin: 0 37px 2px 0;
+  }
+  .tour .plateTabs button {
+    min-height: 37px;
+  }
+  .tour .photoList {
+    top: calc(var(--top-edge) + 104px);
+    left: var(--left-edge);
+    max-height: calc(100dvh - var(--top-edge) - 110px - var(--gutter));
+    width: min(350px, 100vw - var(--left-edge) - var(--right-edge));
+  }
+  .tour .photoList header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .tour .photoList > button {
+    min-height: 58px;
+  }
+  .tour .spot {
+    height: 46px;
+    width: 46px;
+  }
+  .tour .spot b {
+    font-size: 10px;
+    line-height: 20px;
+  }
+  .tour .spot span {
+    display: none;
+  }
+  .tour .waypoint {
+    min-width: 48px;
+    min-height: 48px;
+    gap: 6px;
+    padding: 6px;
+  }
+  .tour .waypoint i {
+    height: 36px;
+    width: 36px;
+  }
+  .tour .waypoint i:before {
+    display: none;
+  }
+  .tour .waypoint svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+  .tour .waypoint span {
+    line-height: 1.8;
+    text-shadow:
+      0 1px 3px #111,
+      0 0 12px #111;
+    font-weight: 500;
+  }
+  .tour .reverse {
+    left: calc(var(--left-edge) - 5px);
+  }
+  .tour .forward {
+    right: calc(var(--right-edge) - 5px);
+  }
+  .tour .journey {
+    height: 56px;
+    bottom: var(--gutter);
+    border: 0;
+    touch-action: pan-y;
+    box-shadow: 0 1px 15px #1111;
+  }
+  .tour .journey > button {
+    height: 100%;
+    min-width: 44px;
+  }
+  .journey .routeProgress {
+    display: block;
+    height: 2px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: #111;
+    transition: width 0.38s;
+  }
+  .tour .objects button {
+    min-height: 48px;
+  }
+  .tour .objects {
+    max-height: 50dvh;
+    overflow: auto;
+  }
+  .tour .plan {
+    top: calc(var(--top-edge) + 52px);
+    left: var(--left-edge);
+    max-height: calc(100dvh - var(--top-edge) - var(--gutter) - 52px);
+    width: min(395px, 100vw - var(--left-edge) - var(--right-edge));
+    padding: 0 16px 12px;
+  }
+  .plan header,
+  .planLevels {
+    position: sticky;
+    background: white;
+    z-index: 3;
+    top: 0;
+  }
+  .planLevels {
+    top: 59px;
+    padding: 4px 0;
+    margin: 0 0 6px;
+  }
+  .planLevels button,
+  .plan header button {
+    min-height: 44px;
+  }
+  .planIndex button {
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 44px;
+  }
+  .planIndex button small {
+    font-size: 10px;
+  }
+  .plan footer {
+    border-top: 1px solid var(--line);
+    padding-block: 14px;
+    margin-top: 12px;
+  }
+  .tour .card {
+    max-height: 74dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    border: 0;
+  }
+  .tour .card header {
+    position: relative;
+    padding: 15px 16px 5px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .tour .card header:before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 17px);
+    top: 8px;
+    width: 34px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .tour .card header button,
+  .tour .drawer header button {
+    height: 44px;
+    width: 44px;
+  }
+  .tour .card .pictures div button {
+    min-height: 40px;
+  }
+  .tour .drawer {
+    top: var(--top-edge);
+    left: auto;
+    right: var(--right-edge);
+    max-height: calc(100dvh - var(--top-edge) - var(--gutter));
+  }
+  .tour .inspection {
+    bottom: var(--gutter);
+  }
+  .tour .pad {
+    left: calc(var(--left-edge) + 5px);
+    bottom: calc(var(--gutter) + 84px);
+  }
+  .tour .quick {
+    bottom: var(--gutter);
+  }
+  .tour .photoHint {
+    top: calc(var(--top-edge) + 104px);
+  }
+}
+@media (max-width: 379px) {
+  .tour .action {
+    width: 44px;
+    font-size: 0;
+    gap: 0;
+  }
+  .tour .visitEntry {
+    right: calc(var(--right-edge) + 44px);
+  }
+  .tour .photoTrigger {
+    width: 44px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-height: 520px) and (pointer: coarse) {
+  .tour .waypoint span {
+    max-width: 108px;
+  }
+  .tour .card {
+    max-height: calc(100dvh - var(--top-edge));
+    width: min(425px, 95vw);
+    right: var(--right-edge);
+    left: auto;
+  }
+  .tour .plan {
+    top: var(--top-edge);
+    max-height: calc(100dvh - var(--top-edge) - var(--gutter));
+  }
+  .tour .photoList {
+    top: var(--top-edge);
+    max-height: calc(100dvh - var(--top-edge) - var(--gutter));
+  }
+}
+@media (pointer: coarse) {
+  .drawing button {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 359px) {
+  .drawing button {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 334px) {
+  .tour {
+    --left-edge: 6px;
+    --right-edge: 6px;
+  }
+  .tour .tools .icon {
+    width: 42px;
+  }
+  .tour:has(.tools > :nth-child(3)) {
+    --cluster: 126px;
+  }
+}
+
+.studyLink {
+  letter-spacing: 0.06em;
+  padding-block: 10px;
+  border-bottom: 1px solid #ffffff87;
+}
+.studyCard {
+  display: block;
+  padding-block: 12px;
+  border-block: 1px solid #d6d6d6;
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  .coverMast {
+    gap: 9px;
+  }
+  .coverMast .studyLink {
+    letter-spacing: 0;
+  }
+}
